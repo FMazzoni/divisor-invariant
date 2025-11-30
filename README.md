@@ -147,10 +147,6 @@ The project uses two data formats:
 
 The bitmap format is much more efficient for large ranges and is the preferred format for the web application.
 
-## License
-
-[Add your license here]
-
 ## Author
 
 Fernando Mazzoni
