@@ -1,0 +1,6 @@
+{
+  "max_number": 1000000,
+  "count": 148,
+  "format": "bitmap",
+  "description": "Binary bitmap: 1 bit per number, 1 = invariant, 0 = not invariant"
+}
