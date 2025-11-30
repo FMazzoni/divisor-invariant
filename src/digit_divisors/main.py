@@ -1,3 +1,4 @@
+# pyright: standard
 """
 Any permutation of the numbers digits has the same number of divisors.
 
@@ -9,6 +10,7 @@ import json
 import time
 from functools import lru_cache
 from itertools import permutations
+from typing import cast
 
 from sympy.ntheory import factorint
 
@@ -26,6 +28,8 @@ def number_of_divisors(n: int) -> int:
     if n == 1:
         return 1
     p_factors_dict = factorint(n)
+    p_factors_dict = cast(dict[int, int], p_factors_dict)
+
     result = 1
     for exponent in p_factors_dict.values():
         result *= exponent + 1
