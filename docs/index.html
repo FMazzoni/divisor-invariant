@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Divisor Permutation Invariant Numbers</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdn.jsdelivr.net/pyodide/v0.25.1/full/pyodide.js"></script>
+    <script src="https://unpkg.com/konva@9/konva.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <p>Loading data...</p>
+        </div>
+    </div>
+    
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div>
+                    <h1>Divisor Permutation Invariant Numbers</h1>
+                    <p class="subtitle">Numbers where all permutations of digits have the same number of divisors (up to 1,000,000)</p>
+                </div>
+                <button id="darkModeToggle" class="dark-mode-toggle" aria-label="Toggle dark mode">
+                    <span class="dark-mode-icon">🌙</span>
+                    <span class="light-mode-icon">☀️</span>
+                </button>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="side-panel">
+                <div class="tabs">
+                    <button class="tab-button active" data-tab="investigator">Investigator & Stats</button>
+                    <button class="tab-button" data-tab="charts">Charts & Lists</button>
+                </div>
+
+                <div class="tab-content active" id="tab-investigator">
+                    <div class="panel-section">
+                        <h2 class="investigator-title">
+                            Number Investigator
+                            <span id="pyodideStatus" class="pyodide-status-inline">
+                                <span class="status-loading"></span>
+                            </span>
+                        </h2>
+                        <div class="investigator-controls">
+                            <input type="number" id="investigateNumber" placeholder="Enter a number" min="0">
+                            <button id="investigateBtn" disabled>Investigate</button>
+                        </div>
+                        <div id="investigationResults" class="results"></div>
+                    </div>
+
+                    <div class="panel-section">
+                        <h2>Invariant Numbers List</h2>
+                        <div class="list-controls">
+                            <div class="range-input-group">
+                                <label for="listStart">Start:</label>
+                                <input type="number" id="listStart" min="0" max="1000000" value="0" step="100">
+                            </div>
+                            <div class="range-input-group">
+                                <label for="listEnd">End:</label>
+                                <input type="number" id="listEnd" min="0" max="1000000" value="10000" step="100">
+                            </div>
+                            <button id="updateList">Update</button>
+                        </div>
+                        <div class="range-hint">
+                            <small>Shows up to 50 numbers. Range: 0 - 1,000,000</small>
+                        </div>
+                        <div id="invariantList" class="invariant-list">
+                            <div class="chart-message">Click Update to load numbers</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="tab-charts">
+                    <div class="panel-section">
+                        <h2>Statistics</h2>
+                        <div id="statsContent">
+                            <div class="chart-message">Loading statistics...</div>
+                        </div>
+                    </div>
+
+                    <div class="panel-section">
+                        <h2>Distribution by Range</h2>
+                        <div class="chart-container">
+                            <canvas id="distributionChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="panel-section">
+                        <h2>Cumulative Count</h2>
+                        <div class="chart-container">
+                            <canvas id="cumulativeChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid-container">
+                <div class="grid-controls">
+                    <div class="control-group">
+                        <label for="startNumber">Start Number:</label>
+                        <input type="number" id="startNumber" min="0" max="1000000" value="0" step="100">
+                        <button id="updateStartNumber">Update</button>
+                    </div>
+                    <div class="control-group">
+                        <button id="resetView">Reset View</button>
+                    </div>
+                    <div class="zoom-hint">
+                        <small>💡 Zoom with Ctrl/Cmd + Mouse Wheel | Grid Width: 100</small>
+                    </div>
+                </div>
+                <div class="grid-wrapper">
+                    <div class="grid-content-wrapper">
+                        <div id="markersContainer" class="markers-container markers-y"></div>
+                        <div class="grid-main">
+                            <div id="gridContainer"></div>
+                            <div id="markersContainerX" class="markers-container markers-x"></div>
+                        </div>
+                    </div>
+                    <div id="hoverInfo" class="hover-info"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/grid-renderer.js"></script>
+    <script src="js/stats-charts.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
+
