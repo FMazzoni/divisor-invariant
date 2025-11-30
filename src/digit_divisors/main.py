@@ -6,16 +6,30 @@ all permutations of their digits have the same number of divisors.
 """
 
 import json
+import time
+from functools import lru_cache
 from itertools import permutations
 
 from sympy.ntheory import factorint
 
 
+@lru_cache(maxsize=10000)
 def number_of_divisors(n: int) -> int:
-    """Calculate the number of divisors of n."""
+    """
+    Calculate the number of divisors of n.
+
+    Formula: If n = p1^e1 * p2^e2 * ... * pk^ek,
+    then the number of divisors is (e1+1) * (e2+1) * ... * (ek+1)
+    """
+    if n == 0:
+        return 0
+    if n == 1:
+        return 1
     p_factors_dict = factorint(n)
-    n_factors = len(p_factors_dict)
-    return n_factors + sum(p_factors_dict.values())
+    result = 1
+    for exponent in p_factors_dict.values():
+        result *= exponent + 1
+    return result
 
 
 def is_divisor_permutation_invariant(n: int) -> bool:
@@ -52,7 +66,7 @@ def store_divisor_permutation_invariant_numbers(max_n: int = 1_000_000) -> None:
         max_n: Maximum number to check (exclusive)
     """
     # Store only the indices where numbers are divisor-permutation-invariant
-    invariant_indices = []
+    invariant_indices: list[int] = []
 
     for n in range(max_n):
         if is_divisor_permutation_invariant(n):
@@ -68,4 +82,7 @@ def store_divisor_permutation_invariant_numbers(max_n: int = 1_000_000) -> None:
 
 
 if __name__ == "__main__":
+    time_start = time.time()
     store_divisor_permutation_invariant_numbers()
+    time_end = time.time()
+    print(f"Time taken: {time_end - time_start:.2f} seconds")
