@@ -10,6 +10,7 @@ import json
 import time
 from functools import lru_cache
 from itertools import permutations
+from pathlib import Path
 from typing import cast
 
 from sympy.ntheory import factorint
@@ -77,7 +78,9 @@ def store_divisor_permutation_invariant_numbers(max_n: int = 1_000_000) -> None:
             invariant_indices.append(n)
 
     # Save as JSON for easy loading in JavaScript
-    output_file = "data/divisor_permutation_invariant.json"
+    output_dir = Path("docs/data")
+    output_dir.mkdir(parents=True, exist_ok=True)
+    output_file = output_dir / "divisor_permutation_invariant.json"
     with open(output_file, "w") as f:
         json.dump(invariant_indices, f)
 

@@ -1,22 +1,19 @@
 [project]
-name = "digit-divisors"
+name = "divisor-invariant"
 version = "0.1.0"
-description = "Add your description here"
+description = "Analysis and visualization of divisor-permutation-invariant numbers"
 readme = "README.md"
-authors = [
-    { name = "Fernando Mazzoni", email = "fernando1mazzoni@gmail.com" }
-]
+authors = [{ name = "Fernando Mazzoni", email = "fernando1mazzoni@gmail.com" }]
 requires-python = ">=3.13"
-dependencies = [
-    "matplotlib>=3.10.7",
-    "sympy>=1.14.0",
-]
+dependencies = ["matplotlib>=3.10.7", "sympy>=1.14.0"]
 
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [dependency-groups]
-dev = [
-    "ipykernel>=7.1.0",
-]
+dev = ["ipykernel>=7.1.0"]
+
+[project.scripts]
+generate-data = "divisor_invariant.main:store_divisor_permutation_invariant_numbers"
+generate-bitmap = "divisor_invariant.generate_bitmap:generate_bitmap"
