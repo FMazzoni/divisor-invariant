@@ -1,6 +1,14 @@
+
 # Divisor Permutation Invariant Numbers
 
 An interactive visualization and analysis tool for **divisor-permutation-invariant numbers** - numbers where all permutations of their digits have the same number of divisors.
+
+🌐 **[View the interactive visualization →](https://fmazzoni.github.io/divisor-invariant/)**
+
+## Attribution
+
+- **Sequence discovered by**: Billy Wehring
+- **Visualization developed by**: Fernando Mazzoni
 
 ## What are Divisor Permutation Invariant Numbers?
 
@@ -128,16 +136,6 @@ The project uses:
 - **pyright** for type checking
 - **Best practices** for functional and modular code
 
-## Deployment
-
-The web application is automatically deployed to GitHub Pages via GitHub Actions when changes are pushed to the `main` branch.
-
-The workflow:
-
-1. Checks out the repository
-2. Uploads the `docs/` directory as a GitHub Pages artifact
-3. Deploys to GitHub Pages
-
 ## Data Format
 
 The project uses two data formats:
@@ -146,11 +144,3 @@ The project uses two data formats:
 2. **Binary Bitmap** (`divisor_permutation_invariant.bin`): 1 bit per number (1 = invariant, 0 = not invariant)
 
 The bitmap format is much more efficient for large ranges and is the preferred format for the web application.
-
-## Author
-
-Fernando Mazzoni
-
-## Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
