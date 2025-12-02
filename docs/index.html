@@ -23,6 +23,21 @@
                 <div>
                     <h1>Divisor Permutation Invariant Numbers</h1>
                     <p class="subtitle">Numbers where all permutations of digits have the same number of divisors (up to 1,000,000)</p>
+                    <p class="attribution">
+                        Sequence discovered by <span id="discovererName">Billy Wehring</span>
+                        <span class="attribution-separator">•</span>
+                        Visualization by <span id="developerName">Fernando Mazzoni</span>
+                    </p>
+                    <div class="dataset-selector">
+                        <label class="dataset-option">
+                            <input type="radio" name="dataset" value="all" checked>
+                            <span>All Invariant Numbers</span>
+                        </label>
+                        <label class="dataset-option">
+                            <input type="radio" name="dataset" value="smallest">
+                            <span>Smallest Only</span>
+                        </label>
+                    </div>
                 </div>
                 <button id="darkModeToggle" class="dark-mode-toggle" aria-label="Toggle dark mode">
                     <span class="dark-mode-icon">🌙</span>
@@ -130,6 +145,20 @@
     <script src="js/grid-renderer.js"></script>
     <script src="js/stats-charts.js"></script>
     <script src="js/app.js"></script>
+    <script>
+        // Update header attribution from centralized constants
+        document.addEventListener('DOMContentLoaded', () => {
+            const discovererSpan = document.getElementById('discovererName');
+            const developerSpan = document.getElementById('developerName');
+            
+            if (discovererSpan && typeof DISCOVERER_NAME !== 'undefined') {
+                discovererSpan.textContent = DISCOVERER_NAME;
+            }
+            if (developerSpan && typeof DEVELOPER_NAME !== 'undefined') {
+                developerSpan.textContent = DEVELOPER_NAME;
+            }
+        });
+    </script>
 </body>
 </html>
 

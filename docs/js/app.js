@@ -3,6 +3,12 @@
  * Manages Pyodide, data loading, charts, and UI interactions
  */
 
+// Attribution information - update here to change attribution site-wide
+// DISCOVERER: The person who discovered/identified this sequence (planning OEIS submission)
+const DISCOVERER_NAME = "Billy Wehring";  // TODO: Replace with actual discoverer's name
+// DEVELOPER: The person who built this visualization tool
+const DEVELOPER_NAME = "Fernando Mazzoni";
+
 // Application state
 const AppState = {
     pyodide: null,
@@ -12,7 +18,8 @@ const AppState = {
     maxNumber: 1_000_000,
     startNumber: 0,
     pyodideLoading: false,
-    pyodideReady: false
+    pyodideReady: false,
+    currentDataset: 'all'
 };
 
 /**
@@ -72,7 +79,16 @@ function updatePyodideStatus(message, isError = false) {
 /**
  * Load invariant numbers data
  */
-async function loadInvariantData() {
+async function loadInvariantData(dataset = 'all') {
+    // If data loader already exists, just reload with new dataset
+    if (AppState.dataLoader) {
+        await AppState.dataLoader.load(dataset);
+        AppState.maxNumber = AppState.dataLoader.maxNumber;
+        AppState.currentDataset = dataset;
+        return AppState.dataLoader;
+    }
+    
+    // Otherwise, load the script first
     const script = document.createElement('script');
     script.src = 'js/data-loader.js';
     document.head.appendChild(script);
@@ -82,8 +98,9 @@ async function loadInvariantData() {
     });
     
     AppState.dataLoader = window.invariantDataLoader;
-    await AppState.dataLoader.load();
+    await AppState.dataLoader.load(dataset);
     AppState.maxNumber = AppState.dataLoader.maxNumber;
+    AppState.currentDataset = dataset;
     
     return AppState.dataLoader;
 }
@@ -162,9 +179,91 @@ json.dumps(result)
 }
 
 /**
+ * Switch dataset and reload all components
+ */
+async function switchDataset(dataset) {
+    if (AppState.currentDataset === dataset) {
+        return; // Already on this dataset
+    }
+    
+    // Show loading overlay
+    const loadingOverlay = document.getElementById('loadingOverlay');
+    loadingOverlay.classList.remove('hidden');
+    
+    try {
+        // Reload data
+        await loadInvariantData(dataset);
+        
+        // Reinitialize grid - clear container and create new renderer
+        if (AppState.gridRenderer) {
+            // Clear the container
+            const gridContainer = document.getElementById('gridContainer');
+            if (gridContainer) {
+                gridContainer.innerHTML = '';
+            }
+            // Destroy Konva stages if they exist
+            if (AppState.gridRenderer.stage) {
+                AppState.gridRenderer.stage.destroy();
+            }
+            if (AppState.gridRenderer.markersStage) {
+                AppState.gridRenderer.markersStage.destroy();
+            }
+            if (AppState.gridRenderer.markersStageX) {
+                AppState.gridRenderer.markersStageX.destroy();
+            }
+        }
+        initGrid();
+        
+        // Reinitialize stats and charts
+        if (window.StatsCharts) {
+            if (AppState.statsCharts && typeof AppState.statsCharts.destroy === 'function') {
+                AppState.statsCharts.destroy();
+            }
+            AppState.statsCharts = new StatsCharts(AppState.dataLoader);
+            AppState.statsCharts.initialize();
+        }
+        
+        // Update list if it exists
+        const updateListBtn = document.getElementById('updateList');
+        if (updateListBtn) {
+            updateListBtn.click();
+        }
+        
+        // Update subtitle
+        const subtitle = document.querySelector('.subtitle');
+        if (subtitle) {
+            if (dataset === 'smallest') {
+                subtitle.textContent = 'Numbers where all permutations of digits have the same number of divisors, and the number is the smallest in its permutation group (up to 1,000,000)';
+            } else {
+                subtitle.textContent = 'Numbers where all permutations of digits have the same number of divisors (up to 1,000,000)';
+            }
+        }
+        
+        // Hide loading overlay
+        loadingOverlay.classList.add('hidden');
+        
+        console.log(`Switched to ${dataset === 'smallest' ? 'smallest' : 'all'} dataset`);
+    } catch (error) {
+        console.error('Error switching dataset:', error);
+        loadingOverlay.classList.add('hidden');
+        alert('Error switching dataset. Please refresh the page.');
+    }
+}
+
+/**
  * Event handlers
  */
 function setupEventListeners() {
+    // Dataset selector
+    const datasetRadios = document.querySelectorAll('input[name="dataset"]');
+    datasetRadios.forEach(radio => {
+        radio.addEventListener('change', (e) => {
+            if (e.target.checked) {
+                switchDataset(e.target.value);
+            }
+        });
+    });
+    
     // Start number
     document.getElementById('updateStartNumber').addEventListener('click', () => {
         const newStart = parseInt(document.getElementById('startNumber').value);

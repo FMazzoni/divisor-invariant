@@ -131,6 +131,58 @@ header h1 {
     font-size: 0.95em;
     color: var(--text-secondary);
     font-weight: 400;
+    margin-bottom: 8px;
+}
+
+.attribution {
+    font-size: 0.85em;
+    color: var(--text-tertiary);
+    font-weight: 400;
+    margin-bottom: 12px;
+    font-style: italic;
+}
+
+.attribution-separator {
+    margin: 0 8px;
+    color: var(--text-tertiary);
+}
+
+#discovererName,
+#developerName {
+    color: var(--accent-color);
+    font-weight: 500;
+    font-style: normal;
+}
+
+.dataset-selector {
+    display: flex;
+    gap: 16px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+}
+
+.dataset-option {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    font-size: 0.9em;
+    color: var(--text-secondary);
+    transition: color 0.2s;
+}
+
+.dataset-option:hover {
+    color: var(--text-primary);
+}
+
+.dataset-option input[type="radio"] {
+    cursor: pointer;
+    accent-color: var(--accent-color);
+}
+
+.dataset-option input[type="radio"]:checked + span {
+    color: var(--accent-color);
+    font-weight: 500;
 }
 
 .dark-mode-toggle {
@@ -766,6 +818,7 @@ canvas {
     padding-top: 10px;
     font-size: 0.85em;
 }
+
 
 @media (max-width: 1400px) {
     .main-content {
