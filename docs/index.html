@@ -24,7 +24,7 @@
                     <h1>Divisor Permutation Invariant Numbers</h1>
                     <p class="subtitle">Numbers where all permutations of digits have the same number of divisors (up to 1,000,000)</p>
                     <p class="attribution">
-                        Sequence discovered by <span id="discovererName">Billy Wehring</span>
+                        Sequence discovered by <a id="discovererName" href="https://billy-wehring.com" target="_blank" rel="noopener noreferrer">Billy Wehring</a>
                         <span class="attribution-separator">•</span>
                         Visualization by <span id="developerName">Fernando Mazzoni</span>
                     </p>
@@ -148,11 +148,14 @@
     <script>
         // Update header attribution from centralized constants
         document.addEventListener('DOMContentLoaded', () => {
-            const discovererSpan = document.getElementById('discovererName');
+            const discovererLink = document.getElementById('discovererName');
             const developerSpan = document.getElementById('developerName');
             
-            if (discovererSpan && typeof DISCOVERER_NAME !== 'undefined') {
-                discovererSpan.textContent = DISCOVERER_NAME;
+            if (discovererLink && typeof DISCOVERER_NAME !== 'undefined') {
+                discovererLink.textContent = DISCOVERER_NAME;
+                if (typeof DISCOVERER_URL !== 'undefined') {
+                    discovererLink.href = DISCOVERER_URL;
+                }
             }
             if (developerSpan && typeof DEVELOPER_NAME !== 'undefined') {
                 developerSpan.textContent = DEVELOPER_NAME;

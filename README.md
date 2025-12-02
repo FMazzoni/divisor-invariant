@@ -7,8 +7,8 @@ An interactive visualization and analysis tool for **divisor-permutation-invaria
 
 ## Attribution
 
-- **Sequence discovered by**: Billy Wehring
-- **Visualization developed by**: Fernando Mazzoni
+- **Sequence discovered by**: [Billy Wehring](https://billy-wehring.com)
+- **Visualization developed by**: [Fernando Mazzoni](https://fmazzoni.github.io)
 
 ## What are Divisor Permutation Invariant Numbers?
 

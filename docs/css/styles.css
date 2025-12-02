@@ -154,6 +154,17 @@ header h1 {
     font-style: normal;
 }
 
+#discovererName {
+    text-decoration: none;
+    transition: color 0.2s, opacity 0.2s;
+}
+
+#discovererName:hover {
+    color: var(--accent-hover);
+    opacity: 0.9;
+    text-decoration: underline;
+}
+
 .dataset-selector {
     display: flex;
     gap: 16px;

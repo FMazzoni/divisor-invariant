@@ -5,7 +5,8 @@
 
 // Attribution information - update here to change attribution site-wide
 // DISCOVERER: The person who discovered/identified this sequence (planning OEIS submission)
-const DISCOVERER_NAME = "Billy Wehring";  // TODO: Replace with actual discoverer's name
+const DISCOVERER_NAME = "Billy Wehring";
+const DISCOVERER_URL = "https://billy-wehring.com";
 // DEVELOPER: The person who built this visualization tool
 const DEVELOPER_NAME = "Fernando Mazzoni";
 
