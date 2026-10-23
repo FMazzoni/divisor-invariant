@@ -14,7 +14,7 @@ An interactive visualization and analysis tool for **divisor-permutation-invaria
 
 A number is divisor-permutation-invariant if all permutations of its digits have the same number of divisors. For example:
 
-- **12** and **21** both have 6 divisors → 12 is invariant
+- **15** and **51** both have 4 divisors → 15 is invariant
 - **13** and **31** both have 2 divisors → 13 is invariant
 
 This project provides both:
@@ -79,7 +79,7 @@ uv sync --group dev
 from divisor_invariant import is_divisor_permutation_invariant, number_of_divisors
 
 # Check if a number is invariant
-is_invariant = is_divisor_permutation_invariant(12)  # True
+is_invariant = is_divisor_permutation_invariant(15)  # True
 
 # Count divisors
 divisors = number_of_divisors(12)  # 6
